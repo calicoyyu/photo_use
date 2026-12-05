@@ -1178,7 +1178,7 @@
       document.body.style.overflow = on ? 'hidden' : '';
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.textContent = on ? '✕ 退出全螢幕' : '⛶ 全螢幕遊玩';
-      if (lbl) lbl.textContent = on ? '全螢幕專注模式・不會誤滾至其他章節' : '互動繪本・展開全螢幕可專注遊玩';
+      if (lbl) lbl.textContent = on ? '全螢幕專注模式・沉浸體驗媽姐一生' : '互動繪本・展開全螢幕可專注遊玩';
       if (!on) f.style.height = lastH + 'px';
       if (f.contentWindow) f.contentWindow.postMessage({type:'mamajie-fs', on:on}, '*');
     }
