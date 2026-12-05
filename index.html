@@ -96,7 +96,7 @@
   .stat .n { font-size:24px; font-weight:700; color:var(--accent); font-family:"Noto Serif TC",serif; }
   .stat .l { font-size:12px; color:var(--muted); }
   /* 全螢幕 scrollytelling 故事地圖 */
-  #scrolly { position: relative; }
+  #scrolly { position: relative; z-index: 3; }
   #mapwrap { position: sticky; top: 0; height: 100vh; z-index: 2; background:#efe7d8; }
   #storymap { position:absolute; inset:0; background:#efe7d8; }
   /* 地圖隨階段變色：原鄉最深舊 → 晚年最接近現在（renderStage 切換 tint-N） */
@@ -351,11 +351,18 @@
     border-radius:10px; padding:10px 16px; }
   .credits summary { cursor:pointer; font-weight:700; color:var(--ink); padding:4px 0; }
   .credits ol { font-size:11.5px; line-height:1.65; margin:10px 0 0; padding-left:22px; }
-  .credits li { margin-bottom:9px; }
-  .credits a { color:#4e79a7; }
+  .credits li { margin-bottom:9px; overflow-wrap:anywhere; word-break:break-word; }
+  .credits a { color:#4e79a7; overflow-wrap:anywhere; word-break:break-all; }
   .credits .clic { color:var(--muted); }
-  .credits .cfull { color:var(--muted); font-size:10.5px; }
+  .credits .cfull { color:var(--muted); font-size:10.5px; overflow-wrap:anywhere; word-break:break-word; }
   .credits .cnote { font-size:11px; border-top:1px dashed var(--line); padding-top:9px; }
+  .gloss-box { max-width:none; margin:18px 0 0; background:var(--card); }
+  .gloss-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px 16px; margin:12px 0 4px; padding:0; }
+  .gloss-item { border-left:2px solid var(--accent); padding:2px 0 2px 10px; }
+  .gloss-item dt { font-weight:700; font-size:13px; color:var(--ink); }
+  .gloss-item dd { margin:2px 0 0; font-size:12px; line-height:1.55; color:#5a5147; }
+  .cite-box { max-width:860px; margin:14px auto 0; text-align:left; background:#faf6ef; border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:11.5px; line-height:1.7; color:var(--ink); }
+  .cite-box a { color:#4e79a7; overflow-wrap:anywhere; word-break:break-all; }
   .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
   .reveal.vis { opacity:1; transform:none; }
   @media (max-width:700px){
@@ -387,10 +394,34 @@
   /* 九宮格「她們是誰」 */
   .who-wrap { margin-top:14px; }
   .whogrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px; margin-top:10px; }
-  .whocard { border:1px solid var(--line); background:var(--card); border-radius:10px; padding:10px 12px;
+  .whocard { border:1px solid var(--line); border-left:3.5px solid var(--pc, var(--accent)); background:var(--card); border-radius:10px; padding:10px 12px;
     cursor:pointer; text-align:left; display:flex; flex-direction:column; gap:3px; transition:.2s; font-family:inherit; }
-  .whocard:hover { border-color:var(--accent); background:#fbf6ec; transform:translateY(-2px);
+  .whocard:hover { border-color:var(--pc, var(--accent)); background:#fbf6ec; transform:translateY(-2px);
     box-shadow:0 4px 14px rgba(43,38,32,.12); }
+  /* 統計＋九宮格區過渡至地圖：紙色羽化漸層＋檔案折頁雙線分隔＋地圖頂部微陰影 */
+  .stats-wrap { position:relative; z-index:2; background:var(--paper) url('img/rice-paper-2.png') repeat; }
+  .stats-band { position:sticky; top:0; min-height:100vh; display:flex; flex-direction:column; justify-content:space-between;
+    background:var(--paper) url('img/rice-paper-2.png') repeat; padding-bottom:0; }
+  .stats-hold { height:110vh; }  /* 定住緩衝區：停留在統計、九宮格與檔案折頁畫面，不會一下子滾進地圖 */
+  #statssec { width:100%; padding-top:60px; padding-bottom:12px; margin:auto; }
+  @media (max-width:700px), (max-height:500px) {
+    .stats-band { position:relative; min-height:auto; }
+    .stats-hold { height:0; }
+    #statssec { padding-top:44px; }
+  }
+  .map-fold { position:relative; padding:26px 20px 38px;
+    background:linear-gradient(180deg, rgba(247,242,234,0) 0%, rgba(239,231,216,.88) 68%, #efe7d8 100%);
+    display:flex; align-items:center; justify-content:center; }
+  .map-fold::before { content:""; position:absolute; left:max(20px, calc(50% - 510px)); right:max(20px, calc(50% - 510px)); top:50%; transform:translateY(-50%);
+    height:5px; border-top:1px solid rgba(138,90,43,.34); border-bottom:1px dashed rgba(138,90,43,.36); pointer-events:none; }
+  .map-fold-btn { position:relative; z-index:1; border:1px solid var(--line); background:var(--card); color:var(--accent);
+    border-radius:999px; padding:7px 20px; font-size:13px; font-weight:700; letter-spacing:1.2px; cursor:pointer;
+    font-family:"Noto Serif TC","Microsoft JhengHei",serif; box-shadow:0 3px 12px rgba(43,38,32,.09);
+    display:inline-flex; align-items:center; gap:7px; transition:.2s; }
+  .map-fold-btn:hover { background:var(--accent); border-color:var(--accent); color:#fff; transform:translateY(-1px); }
+  .map-fold-btn .arrow { display:inline-block; animation:bob 1.6s ease-in-out infinite; }
+  #mapwrap::before { content:""; position:absolute; top:0; left:0; right:0; height:28px; z-index:645; pointer-events:none;
+    background:linear-gradient(180deg, rgba(43,32,18,.15) 0%, rgba(43,32,18,0) 100%); }
   .whocard .won { font-family:"Noto Serif TC",serif; font-weight:700; font-size:15px; color:var(--ink); }
   .whocard .wmeta { font-size:11px; color:var(--muted); }
   .whocard:hover .won { color:var(--accent); }
@@ -529,7 +560,7 @@
 </nav>
 
 <!-- 首頁：全螢幕 Hero（透明底簡介）＋ 階段故事地圖（scrollytelling） -->
-<div id="scrolly">
+<div id="herowrap" style="position:relative">
   <div id="heroStep" class="hero-reveal">
     <div class="hero-bg"></div>
     <div class="hero-side">
@@ -544,6 +575,28 @@
     <div class="hero-scroll"><span class="arrow">↓</span> 往下捲動，走完她們的一生</div>
   </div>
   <div class="hero-hold"></div>
+</div>
+
+<div class="stats-wrap">
+<div class="stats-band">
+<!-- 統計＋圖例 -->
+<section id="statssec">
+  <div class="stats reveal" id="stats"></div>
+  <div class="legend-inline">地圖圖例：實心點＝確定座標；大圈＝只知地區／模糊級；虛線＝軌跡示意（先後而非實際路徑）。捲動時：當前階段<b>高亮</b>、已過階段<b>淡化</b>、未到階段<b>隱藏</b>；亦可點頂部階段條或按 ← → 鍵切換。<b>點階段條下的人名</b>可單獨看某位婆婆的完整軌跡（「全部」還原）。地圖滾輪縮放預設關閉（滾動留給頁面）——<b>點一下地圖</b>即可啟用縮放，或用右下角按鈕。點擊地點看引文與「座標代表」聲明。文中<b>粵語詞</b>（打住家工、一腳踢、做會……）有虛線底線，懸停或點擊可看解釋。</div>
+  <div class="card who-wrap" id="whowrap">
+    <div class="chph-title">她們是誰：點一位婆婆，到地圖上走她的一生</div>
+    <div class="whogrid" id="whogrid"></div>
+  </div>
+</section>
+<div class="map-fold">
+  <button type="button" class="map-fold-btn" id="enterMapBtn" title="捲動進入故事地圖"><span class="arrow">↓</span>展開故事地圖・四站走完她們的一生</button>
+</div>
+</div>
+<div class="stats-hold" aria-hidden="true"></div>
+</div>
+
+<!-- 階段故事地圖（scrollytelling） -->
+<div id="scrolly">
   <div id="mapwrap">
     <div id="storymap"></div>
     <div class="stagebar" id="stagebar"></div>
@@ -557,7 +610,7 @@
       <div class="stage-panel" id="stagePanel"></div>
       <div id="mapbtns">
         <button id="drawQ" title="隨機抽一句口述引文">抽一句 ✦</button>
-        <button id="toT1" title="跳到 T1 離鄉"><span class="arrow">↓</span>進入 T1・離鄉</button>
+        <button id="toT1" title="跳到導言"><span class="arrow">↓</span>進入導言</button>
       </div>
     </div>
     <div class="qcard" id="qcard" aria-hidden="true"></div>
@@ -568,28 +621,19 @@
   <div class="step" data-stage="4"></div>
 </div>
 
-<!-- 統計＋圖例 -->
-<section id="statssec">
-  <div class="stats reveal" id="stats"></div>
-  <div class="legend-inline">地圖圖例：實心點＝確定座標；大圈＝只知地區／模糊級；虛線＝軌跡示意（先後而非實際路徑）。捲動時：當前階段<b>高亮</b>、已過階段<b>淡化</b>、未到階段<b>隱藏</b>；亦可點頂部階段條或按 ← → 鍵切換。<b>點階段條下的人名</b>可單獨看某位婆婆的完整軌跡（「全部」還原）。地圖滾輪縮放預設關閉（滾動留給頁面）——<b>點一下地圖</b>即可啟用縮放，或用右下角按鈕。點擊地點看引文與「座標代表」聲明。文中<b>粵語詞</b>（打住家工、一腳踢、做會……）有虛線底線，懸停或點擊可看解釋。</div>
-  <div class="card who-wrap" id="whowrap">
-    <div class="chph-title">她們是誰：點一位婆婆，到地圖上走她的一生</div>
-    <div class="whogrid" id="whogrid"></div>
-  </div>
-</section>
-
 <!-- 何謂媽姐：導言 -->
 <section id="intro">
   <div class="kicker">導言</div>
   <h2>梳起的辮子，走過的城</h2>
   <div class="intro-top">
     
-    <p class="intro-def"><span>「媽姐」是上世紀對珠三角住家女傭的統稱。她們大多來自廣東珠江三角洲的蠶桑之鄉：該區自明清起有女性「自梳」立誓不嫁的風俗，行禮者把長辮挽成雲髻、在神前起誓終身不嫁，稱為「自梳女」。絲業興盛時，她們大多在絲廠繅絲，憑工資自食其力，經濟自主正是「梳起唔嫁」的底氣。</span></p>
+    <p class="intro-def"><span>「媽姐」是上世紀對珠三角住家女傭的統稱。她們大多來自廣東珠江三角洲的蠶桑之鄉：該區自明清起有女性「自梳」立誓不嫁的風俗，行禮者把長辮挽成雲髻、在神前起誓終身不嫁，稱為「自梳女」。絲業興盛時，自梳女們大多在絲廠繅絲，憑工資自食其力，經濟自主正是「梳起唔嫁」的底氣。</span></p>
   </div>
   <p>上世紀三十年代，世界經濟恐慌、人造絲競爭與戰亂接連而來，珠三角絲業急速式微，以繅絲為生的自梳女生計無着，先後到廣州、香港、澳門，以至南洋各地當住家女傭；因寄住僱主家中，俗稱「打住家工」，被稱為「媽姐」。她們勤勞守規、廚藝了得，多在大戶人家做工：工種分工細密（近身、湊仔、煮飯、洗熨、打雜、「一腳踢」），一身白衣黑褲、一條長辮，髻邊常簪一兩朵白蘭或茉莉（梳起儀式上「簪花」更是禮成的一環），是街上一眼可辨的形象。</p>
   <p>對這批為工作而遷徙的媽姐而言，遷徙不只是換一份工，更重寫了她們的生命歷程。首先，遷徙把「養家」與「自立」接在同一條線上：她們寄錢回鄉起屋、供弟妹讀書，同時掙得不必嫁人的本錢；婚姻上的讓位，換成勞動市場上的站位。其二，住家工住在僱主家裏，勞動場所就是生活場所；每次轉工換屋都是一次重新扎根，門牌、街名、米舖與戲院逐漸取代村落與墟市，構成她們新的地圖感，原鄉則變成匯款單上的地址與回鄉拜神的目的地。其三，遷徙並非單程的逃離，而是一連串在「寄住於僱主家庭」與「自立於姊妹網絡」之間的擺盪：工資經手僱主，晚景卻靠姊妹合資、前僱主饋贈與自己買樓來安頓。晚年居所正是這場擺盪的最終答案，也是本站 T4 想回答的問題。</p>
+  <p>值得一提的是，「媽姐」這個稱呼本身就帶著時代張力。受訪者李先生指出，許多昔日住家工其實抗拒被叫「媽姐」，覺得粵語片把這個形象演得古怪而帶有貶義，寧願自稱「打住家工」；張婆婆則坦然得多：「我們是做媽姐的，我們承認。媽姐就是媽姐啦，又不是什麼醜事。」</p>
   <p>本站以 T1 離鄉、T2 打住家工、T3 梳起不嫁、T4 老有所居、T5 衫褲與大戲五個視角，加上「錢」這條暗線，追蹤九位媽姐「以遷徙換自主」的生命歷程；她們走過的地方，就收在下面這張地圖與往後各章之中。</p>
-  <p class="intro-note">背景簡介參考：香港中文大學圖書館數碼典藏「媽姐」口述歷史資料庫，及珠三角絲業與自梳風俗的公開史料整理。</p>
+  <p class="intro-note">口述資料來源：葉漢明、盧家詠訪問，《香港最後一代廣東「媽姐」：口述歷史資料庫》（香港中文大學圖書館數碼典藏，2018–2019；CC BY-NC-ND 開放取用），另參考珠三角絲業與自梳風俗公開史料整理。</p>
 </section>
 
 
@@ -623,8 +667,8 @@
       </span>
       <span class="mface mback" aria-hidden="true">
         <span class="mbadge mbadge-fact">實況</span>
-        <span class="ma">出門往往靠親緣與同鄉牽線，也未必直奔香港：何婆婆跟隨先在廣州醫生家做工的姐姐出外，劉婆婆先投靠佛山無兒無女的舅舅，張婆婆與鄭婆婆則在戰亂中輾轉南來。而且離鄉絕非一去不返，吳婆婆一年十天假全用來回鄉拜龍母，何婆婆八十大壽更回沙灣擺酒起屋，原鄉始終連著她們的生活。</span>
-        <span class="msrc">——何婆婆、劉婆婆、吳婆婆（2018）訪問稿；詳見本章實景</span>
+        <span class="ma">出門往往靠親緣與同鄉牽線，也未必是單程逃離：凌婆婆十九歲隨同姓堂叔來港遇上解放，堂叔一句「每人吃少一口飯，已有九口飯給你吃」留住她；黃婆婆由番禺同鄉免息墊支「水腳」去越南堤岸；吳婆婆放棄親戚滿布的新加坡、偏選香港，只為方便常回家照看五個弟妹。離鄉後寄錢、拜龍母、起屋擺酒，原鄉始終連著她們的生活。</span>
+        <span class="msrc">——凌婆婆、黃婆婆、吳婆婆、何婆婆（2018）訪問稿；詳見本章實景</span>
       </span>
     </button>
   </div>
@@ -650,8 +694,8 @@
       </span>
       <span class="mface mback" aria-hidden="true">
         <span class="mbadge mbadge-fact">實況</span>
-        <span class="ma">親密與階序並存。有人一做幾十年（何婆婆又一村五十年、張婆婆四十二年一份工），也有人為工資與環境多次轉工（郭婆婆在淺水灣只做兩個月便走）。桃姐在安老院要人叫她「契媽」、不肯暴露傭人身份——主僕之間有一條微妙的尊嚴界線。</span>
-        <span class="msrc">——何、張、郭訪問稿；桃姐事蹟為李先生第二手口述（2019）</span>
+        <span class="ma">親密與階序並存。吳婆婆從七天大帶少爺到三十歲，少爺成親時事頭婆要兩夫妻跪下敬茶，她卻堅持「你跪我就不飲，你有錢請我呀」；張婆婆遇不合理僱主便果斷辭工，合得來卻做足四十二年；桃姐永遠在廚房等主人吃完才吃冷飯，入安老院後則堅持要人叫「契媽」——主僕之間始終有一條微妙的尊嚴界線。</span>
+        <span class="msrc">——吳、張訪問稿（2018）；桃姐事蹟為李先生口述（2019）</span>
       </span>
     </button>
   </div>
@@ -664,8 +708,8 @@
       </span>
       <span class="mface mback" aria-hidden="true">
         <span class="mbadge mbadge-fact">實況</span>
-        <span class="ma">住家工沒有「退休」這個制度。凌婆婆做到八十歲才退，劉婆婆做了三十八年，二人同校同退；郭婆婆退休後，還去金鐘太古廣場做了兩三年半日寫字樓清潔。</span>
-        <span class="msrc">——凌婆婆（2018）、郭婆婆（2019）訪問稿</span>
+        <span class="ma">住家工沒有「退休」與退休金制度，亦無固定紅日假。劉婆婆在日本學校做足三十八年（每日凌晨三點半起床從上水過海上班），七十八歲退下時毫無退休金；凌婆婆做到八十歲，張婆婆做到事頭移民才停手；郭婆婆退休後還去金鐘太古廣場做了兩三年半日清潔。</span>
+        <span class="msrc">——劉、凌、張婆婆（2018）、郭婆婆（2019）訪問稿</span>
       </span>
     </button>
   </div>
@@ -689,6 +733,8 @@
     <div class="col quotecol" style="display:flex;flex-direction:column;gap:12px">
       <div class="col card quote"><span class="qfl qtr" aria-hidden="true"></span><span class="qfl qbl" aria-hidden="true"></span><p>工資由 15 元、50 元、100 元「逐層逐層上」到 200 元。勞動是有價的。</p><span class="who">—— 劉婆婆</span></div>
       <div class="col card quote"><span class="qfl qtr" aria-hidden="true"></span><span class="qfl qbl" aria-hidden="true"></span><p>「94 號，我仍記得，那間高雲大廈上」。五十年後門牌仍在腦內。</p><span class="who">—— 吳婆婆</span></div>
+      <div class="col card quote"><span class="qfl qtr" aria-hidden="true"></span><span class="qfl qbl" aria-hidden="true"></span><p>母親在深圳去世，回鄉來回要兩天、又得自己找替工，她只能「進浴室哭一場就算了」。</p><span class="who">—— 何婆婆</span></div>
+      <div class="col card quote"><span class="qfl qtr" aria-hidden="true"></span><span class="qfl qbl" aria-hidden="true"></span><p>吃飯站老闆身後，添飯要大拇指扣碗邊、無名指托碗底（怕手髒）；而在日本學校做足三十八年，聽得懂日語卻一句不敢說——「怕我們做特務」。</p><span class="who">—— 張婆婆、劉婆婆、凌婆婆</span></div>
     </div>
   </div>
   <div class="card interp" style="margin-top:16px"><b>小結・沒有下班線的勞動：</b>吃住全在僱主家，令「情分」與「工價」難以切割。同枱食飯、送別移民僱主是真情，但工資逐級議價、合則來不合則去也是清醒的市場選擇，她們正是在這種張力裡摸索出住家工的專業分寸。</div>
@@ -725,8 +771,8 @@
       </span>
       <span class="mface mback" aria-hidden="true">
         <span class="mbadge mbadge-fact">實況</span>
-        <span class="ma">九位受訪者中僅兩三位辦過正式儀式，而且大多不在年輕時：郭婆婆四五十歲才造新底衫、拜廟並在中環鑽石酒家請三數圍；黃婆婆則在紅磡觀音廟拜觀音、請朋友吃飯。其餘多數因戰亂省去禮節，可見「梳起」是一段可跨越數十年的歷程，真正撐住不嫁的是經濟底氣，而非一紙儀式。</span>
-        <span class="msrc">——郭婆婆（2019）、黃婆婆（2018）訪問稿；詳見雙軌時間線</span>
+        <span class="ma">九位受訪者中僅兩三位辦過正式儀式，且多不在年輕時（郭婆婆四五十歲才擺酒上頭、何婆婆約七十歲才拜神梳起），張婆婆更坦言六十多位單身姊妹裡「梳起的比不梳起的少」。劉婆婆說家計沉重、把結婚念頭「像鎅豆腐一樣鎅斷了」，郭婆婆直言「沒有文化只會嫁窮人，我不如自己捱」——撐起不嫁的是經濟底氣，而非一紙儀式。</span>
+        <span class="msrc">——張、劉、何婆婆（2018）、郭婆婆（2019）訪問稿；詳見雙軌時間線</span>
       </span>
     </button>
   </div>
@@ -769,13 +815,13 @@
       </span>
       <span class="mface mback" aria-hidden="true">
         <span class="mbadge mbadge-fact">實況</span>
-        <span class="ma">她們用多元的網絡重建了家：姊妹借身份證合資申請公屋（劉、凌同住彩園邨）、前僱主買樓安置（何婆婆太古城）、自己買樓放租再自住（郭婆婆蘭杜街、張婆婆西灣河），以及由齋堂轉入先天道安老院（黃、鄭）。</span>
-        <span class="msrc">——劉婆婆（2018）等訪問稿；詳見 T4 各點地圖彈窗</span>
+        <span class="ma">她們用多元網絡重建了家：不識字的劉婆婆靠「一張嘴」問路，借凌婆婆身份證合資申請彩園邨公屋；何婆婆由老爺買太古城安置；吳婆婆由鄉里免租讓她住屋看門口，侄兒更在順德大良清暉園旁替她置業；郭、張自置單位放租再自住；黃、鄭則由齋堂轉入先天道安老院。</span>
+        <span class="msrc">——劉、吳、何、張、黃、鄭（2018）、郭（2019）訪問稿；詳見 T4 地圖彈窗</span>
       </span>
     </button>
   </div>
       <div class="col card quote"><span class="qfl qtr" aria-hidden="true"></span><span class="qfl qbl" aria-hidden="true"></span><p>公屋要兩人才能申請，於是借凌婆婆的身份證合資登記彩園邨，同住至今。</p><span class="who">—— 劉婆婆</span></div>
-      <div class="col card quote"><span class="qfl qtr" aria-hidden="true"></span><span class="qfl qbl" aria-hidden="true"></span><p>事頭婆借四萬元、不收利息、每月扣工資，買下蘭杜街單位，放租十四年。</p><span class="who">—— 郭婆婆</span></div>
+      <div class="col card quote"><span class="qfl qtr" aria-hidden="true"></span><span class="qfl qbl" aria-hidden="true"></span><p>事頭婆無息借錢、每月扣工資，讓她買下蘭杜街單位，放租給港大學生十四年，租金賺回樓價。</p><span class="who">—— 郭婆婆</span></div>
     </div>
   </div>
   <div class="card interp" style="margin-top:16px"><b>小結・拼湊出來的「家」：</b>脫離血緣婚姻之後，晚年安頓沒有現成的標準答案。她們把公屋制度、前僱主情誼、私人儲蓄與宗教齋堂當成積木，各自拼出不依賴子女的養老方案，這正是「寄居與自立」最具體的落腳點。</div>
@@ -796,7 +842,7 @@
       </span>
       <span class="mface mback" aria-hidden="true">
         <span class="mbadge mbadge-fact">實況</span>
-        <span class="ma">她們有鮮明的公共空間與生活講究：落班步行去高陞、普慶，看任劍輝、芳艷芬的大戲；黃婆婆在越南養成喝咖啡的習慣，常乘車七小時去大叻度假；六十多位媽姐白衣黑褲去掃桿埔送殯——「一班媽姐，好威呀」，是一場集體的身份展示。</span>
+        <span class="ma">她們有鮮明的公共空間與生活講究：張婆婆與姊妹在高陞戲院看任劍輝看到落妝沒車，一班人嘻嘻哈哈走路回家；放假會聚在姊妹合買的青山「淨苑」炒粉、煲粥、煮齋、打麻雀，甚至帶老闆一同去走走；六十多位媽姐穿白衣黑褲去掃桿埔送殯——「一班媽姐，好威呀」，是一場集體的身份展示。</span>
         <span class="msrc">——張婆婆（2018）、郭婆婆（2018）、黃婆婆（2018）訪問稿</span>
       </span>
     </button>
@@ -810,8 +856,8 @@
       </span>
       <span class="mface mback" aria-hidden="true">
         <span class="mbadge mbadge-fact">實況</span>
-        <span class="ma">長辮與黑白衫褲是制服，也是行業身份證。張婆婆垂到腳踝的長辮剪下後足足留了十年，最後因「水坑口都沒有人整頭了」才丟掉——一件物的報廢日期，往往就是一個行業的死亡日期。</span>
-        <span class="msrc">——張婆婆訪問稿（2018）；另見本章物件圖鑑</span>
+        <span class="ma">長辮與「招牌衫」是制服，也是行業記號：張婆婆說出門穿白衣黑褲、在家可穿間條大襟衫，退休後仍堅持保管工作服；鄭婆婆的大鬆辮曾垂到腳踝，何婆婆剪辮後改梳 S 髻；張婆婆長到屁股的大鬆辮剪下後留到年老，直到約十年前見「水坑口都沒有整頭的了」才丟掉——一件物的報廢，映照出一個行業的消逝。</span>
+        <span class="msrc">——張婆婆、鄭婆婆、何婆婆訪問稿（2018）；另見本章物件圖鑑</span>
       </span>
     </button>
   </div>
@@ -829,25 +875,26 @@
           <div class="fgstage">
             <svg id="fgsvg" viewBox="0 0 420 690" role="img" aria-label="媽姐裝束示意圖：可切換未梳起長辮或已梳起雲髻簪花，配白衣大襟衫（企領盤扣、右衽）與黑褲（點擊熱點看口述原話）">
               <ellipse cx="210" cy="662" rx="92" ry="9" fill="rgba(43,38,32,.09)"/>
-              <!-- 長辮（未梳起模式：自右肩後自然垂下，不遮擋左側大襟與盤扣） -->
+              <!-- 大鬆辮（參考歷史影像：上半段緊密三股編織至腰際，細繩束緊後，下半段自然垂散成直順長馬尾） -->
               <g class="fg-part fg-mode fg-braid-only" data-part="braid">
-                <path d="M244,116 C262,150 271,206 270,276 C269,356 264,442 262,518 C261,556 260,580 259,598" stroke="#fffdf9" stroke-width="19" fill="none" stroke-linecap="round"/>
-                <path d="M262,518 C261,556 260,580 259,598" stroke="#fffdf9" stroke-width="11.5" fill="none" stroke-linecap="round"/>
-                <path d="M244,116 C262,150 271,206 270,276 C269,356 264,442 262,518 C261,556 260,580 259,598" stroke="#2b2620" stroke-width="14.5" fill="none" stroke-linecap="round"/>
-                <path d="M262,518 C261,556 260,580 259,598" stroke="#2b2620" stroke-width="8.5" fill="none" stroke-linecap="round"/>
-                <g stroke="#fffdf9" stroke-width="1.4" fill="none" opacity=".52">
-                  <path d="M251,142 q6,4 12,1.5"/><path d="M258,166 q6,4 12,1.5"/><path d="M262,192 q6,4 12,1.5"/>
-                  <path d="M264,220 q6,4 12,1.5"/><path d="M264,248 q6,4 12,1.5"/><path d="M264,276 q6,4 12,1.5"/>
-                  <path d="M263,306 q6,4 12,1.5"/><path d="M262,336 q6,4 12,1.5"/><path d="M261,368 q6,4 12,1.5"/>
-                  <path d="M260,400 q6,4 12,1.5"/><path d="M259,432 q6,4 12,1.5"/><path d="M258,464 q6,4 12,1.5"/>
-                  <path d="M257,494 q6,4 12,1.5"/><path d="M257,522 q4,3 8,1.5"/>
-                  <path d="M256,552 q3.5,3 7,1.5"/><path d="M255,580 q3.5,3 7,1.5"/>
+                <!-- 白色外描邊，與衫身自然分離 -->
+                <path d="M244,116 C260,152 268,204 268,270 C268,292 266,312 265,330" stroke="#fffdf9" stroke-width="18" fill="none" stroke-linecap="round"/>
+                <!-- 上半段：三股編織長辮 -->
+                <path d="M244,116 C260,152 268,204 268,270 C268,292 266,312 265,330" stroke="#2b2620" stroke-width="13.5" fill="none" stroke-linecap="round"/>
+                <g stroke="#fffdf9" stroke-width="1.35" fill="none" opacity=".55">
+                  <path d="M249,136 l10,4"/><path d="M260,146 l-10,4"/><path d="M255,160 l10,4"/><path d="M266,170 l-10,4"/>
+                  <path d="M259,184 l11,4"/><path d="M270,194 l-11,4"/><path d="M261,208 l11,4"/><path d="M272,218 l-11,4"/>
+                  <path d="M262,232 l11,4"/><path d="M272,242 l-11,4"/><path d="M262,256 l11,4"/><path d="M272,266 l-11,4"/>
+                  <path d="M261,280 l10,4"/><path d="M271,290 l-10,4"/><path d="M260,304 l10,4"/><path d="M270,314 l-10,4"/>
                 </g>
-                <!-- 紅頭繩（辮頂＋辮尾流蘇） -->
-                <path d="M241,111 l15,-6 l4,8 l-15,6 Z" fill="#a33c2f"/>
-                <path d="M252,594 l14,-2 l1,9 l-14,2 Z" fill="#a33c2f"/>
-                <g stroke="#a33c2f" stroke-width="2" fill="none" stroke-linecap="round">
-                  <path d="M256,605 l-3,13"/><path d="M260,606 l0,14"/><path d="M264,604 l3,12"/>
+                <!-- 束繩（編織終點） -->
+                <path d="M258,327 l14,1 l-1,5.5 l-14,-1 Z" fill="#a33c2f"/>
+                <!-- 下半段：不再編織、自然垂散的直順長髮尾（馬尾） -->
+                <path d="M259,333 C254,368 251,416 254,462 C256,488 260,504 263,514 C267,502 273,484 276,456 C279,412 276,368 271,333 Z" fill="#2b2620" stroke="#fffdf9" stroke-width="2" stroke-linejoin="round"/>
+                <g stroke="#5a5147" stroke-width="1.15" fill="none" opacity=".65" stroke-linecap="round">
+                  <path d="M262,340 C259,382 258,434 261,488"/>
+                  <path d="M267,340 C268,384 269,434 266,494"/>
+                  <path d="M271,346 C274,386 274,428 271,468"/>
                 </g>
               </g>
               <!-- 黑褲與布鞋 -->
@@ -947,16 +994,16 @@
             w:'——依相關公開史料整理',
             n:'' },
           braid: { t:'長辮子（未梳起）', mode:'braid',
-            q:'「自出生未剪、垂到腳踝。」因僱仔扯辮被少奶勸剪，剪後改梳 S 髻。「留了十年，最後因『水坑口都沒有人整頭了』而丟掉。」',
-            w:'—— 張婆婆',
+            q:'鄭婆婆曾留有「垂到腳踝」的大鬆辮；何婆婆的辮長至衣尾，剪後改梳 S 髻；張婆婆自出生未剪、長到屁股的辮子因僱仔扯辮被少奶勸剪，留到年老打算將來駁髮髻，直到約十年前見「水坑口都沒有整頭的了」才丟掉。',
+            w:'—— 鄭婆婆、何婆婆、張婆婆（2018）',
             n:'' },
-          shirt: { t:'白衣大襟衫',
-            q:'「六十多人白衣黑褲送殯，一班媽姐，好威呀。」——媽姐王葬禮，掃桿埔送殯。',
-            w:'—— 張婆婆',
+          shirt: { t:'白衣大襟衫（「招牌衫」）',
+            q:'外人叫它「招牌衫」：出門穿白衣黑褲，在家裡穿間條大襟衫也行，放假與親友合照則換穿紗綢。退休後堂妹嫌老套，張婆婆仍堅持保管好工作服；送殯時「六十多人白衣黑褲，一班媽姐，好威呀」。',
+            w:'—— 張婆婆（2018）',
             n:'同款制服見 <a href="photos/waikiu1962_liuxiang.jpg" class="chph-link" data-ch="t5" data-i="8">1962 年電影《離鄉情淚》劇照（丁瑩飾媽姐）↗</a>（點擊放大檢視）。' },
-          pants: { t:'黑褲',
-            q:'白衣黑褲是全行通行的制服：一眼可辨的職業記號，也是送殯行列裏彼此認出的旗幟。',
-            w:'——依口述訪問稿整理',
+          pants: { t:'黑褲與染黑的白衣',
+            q:'黑褲配白衣大襟衫是全行通行的行頭。黃婆婆不打工後，把白色大襟衫全部拿回鄉給妹妹，還特意給錢讓她們染黑——「農民嘛」，鄉下種田不穿白色。',
+            w:'—— 黃婆婆（2018）',
             n:'' }
         };
         const fig = document.getElementById('fgfig');
@@ -1001,6 +1048,8 @@
 <div class="obj"><span class="obtxt"><b>梳起的衣服</b><p>「七十歲也有了！『梳起』的衣服還在這裏。」</p><span class="who">—— 何婆婆・約七十歲拜神梳起</span></span></div>
 <div class="obj"><span class="obtxt"><b>越南咖啡</b><p>堤岸三十年養成的口味：「沒咖啡喝就糟了。」</p><span class="who">—— 黃婆婆</span></span></div>
 <div class="obj"><span class="obtxt"><b>工資的階梯</b><p>15 → 50 → 100 → 200 元：「好像別人上樓梯一樣，逐層逐層上。」</p><span class="who">—— 劉婆婆</span></span></div>
+<div class="obj"><span class="obtxt"><b>餅乾罐香爐與塔香</b><p>公屋不准燒金銀元寶、怕煙熏黑屋子，劉婆婆用紅膠紙捆起餅乾罐做香爐，早晚在窗邊點一盤可燃整天的塔香保出入平安。</p><span class="who">—— 劉婆婆</span></span></div>
+<div class="obj"><span class="obtxt"><b>布料、盤扣與毛線</b><p>放工後不打牌不逛街：鄭婆婆買布自學裁大襟衫、捲盤扣；何婆婆雙冷織毛衣寄回鄉，還親手縫製十二張餐椅套、沙發與樟木籠套。</p><span class="who">—— 鄭婆婆、何婆婆</span></span></div>
 <div class="obj"><span class="obtxt"><b>出行：轎與人力車（時代對照）</b><p>接送少主、買菜送飯，出行也是勞動的一部分。此處以黎阿芳攝於約 1880 年代的轎與人力車作時代對照——人力車正是上一代人的「出行」。</p><span class="who">—— Lai Afong（黎阿芳）約 1880s・Public domain（Wikimedia Commons）</span></span><span class="obimgs"><a href="photos/commons/LaiAfong_SedanChair_Jinrikisha.jpg" target="_blank" rel="noopener"><img src="photos/commons/LaiAfong_SedanChair_Jinrikisha.jpg" alt="轎與人力車（黎阿芳，約 1880 年代）" loading="lazy"></a></span></div>
       </div>
     </div>
@@ -1063,8 +1112,8 @@
       </span>
       <span class="mface mback" aria-hidden="true">
         <span class="mbadge mbadge-fact">實況</span>
-        <span class="ma">靠著工資階梯（劉婆婆 15→50→100→200 元）、姊妹「埋會」（六十多人合資買黃大仙磚屋）與僱主無息借貸（郭婆婆向事頭婆借四萬元、連律師費買下蘭杜街四百呎兩房，放租十四年），她們把傭工勞動轉換成了晚年資產。</span>
-        <span class="msrc">——郭婆婆（2019）、張婆婆（2018）訪問稿；工資階梯見 T2・T4 各章</span>
+        <span class="ma">靠著工資階梯與「有入沒出」的節儉（吳婆婆專買一毫兩個的隔夜麵包；張婆婆 1949 年月薪十元、連麵包也不捨得買，終以三萬元買西灣河單位放租再自住）、姊妹合資買會屋，以及僱主無息借貸（郭婆婆向事頭婆無息借款買蘭杜街單位、放租十四年），她們把勞動滾成資產；但標會亦有會頭捲款風險，而桃姐則走向另一端——把薪金全花在買好餸與飲茶派貼士上，用慷慨換取尊重。</span>
+        <span class="msrc">——吳、張婆婆（2018）、郭婆婆、李先生（2019）訪問稿；工資階梯見 T2・T4 各章</span>
       </span>
     </button>
   </div>
@@ -1198,6 +1247,11 @@
         if (top < 48) card.scrollIntoView({behavior:'smooth', block:'start'});
       }
       if (e.data.type === 'mamajie-esc' && card.classList.contains('is-fs')) setFs(false);
+      if (e.data.type === 'mamajie-coda'){
+        if (card.classList.contains('is-fs')) setFs(false);
+        var coda = document.getElementById('coda');
+        if (coda) setTimeout(function(){ coda.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+      }
     });
   })();
 </script>
@@ -1215,10 +1269,10 @@
       <b>時間：被大年代排程的生命</b><br>來港事件密集落在 1944–1953：個人的一生被戰爭與建國推著走。四十年職涯、七八十歲退休。住家工沒有「退休」這個制度，是工資階梯（15→50→100→200 元）與僱主更替把勞動生命一路延長。
     </div>
     <div class="col card interp">
-      <b>錢：獨立的物質基礎</b><br>工資階梯、匯款（米票制、水客）、六十人埋會買磚屋、事頭婆借四萬不收息——姊妹網絡同時是金融機構（標會）、匯款通道與保險機制。置業（蘭杜街放租十四年、青山淨苑）是把傭工勞動轉換為資產的唯一路徑。「幸好我沒結婚，結婚的話就完蛋了」：經濟自主，是算出來的。
+      <b>錢：獨立的物質基礎</b><br>工資階梯、匯款（米票制、水客）、六十人埋會買磚屋、事頭婆無息借款買樓——姊妹網絡同時是金融機構（標會）、匯款通道與保險機制。置業（蘭杜街放租十四年、青山淨苑）是把傭工勞動轉換為資產的唯一路徑。「幸好我沒結婚，結婚的話就完蛋了」：經濟自主，是算出來的。
     </div>
     <div class="col card interp">
-      <b>物與儀式：身份的穿上與脫下</b><br>黑白衫褲、長辮是制服也是身份證；張婆婆垂到腳踝的辮子剪下留十年，最後因「水坑口都沒有人整頭了」而丟掉。一件物的報廢日期，就是一個行業的死亡日期。自梳亦然：有人四十多歲補辦（郭）、七十歲才拜神（何）、有人「馬馬虎虎」、有人無儀式而一生不婚。自梳是一段可以跨越數十年的過程，不嫁的核心是經濟計算，儀式反而可省略。
+      <b>物與儀式：身份的穿上與脫下</b><br>黑白衫褲（「招牌衫」）與長辮是制服也是身份證；鄭婆婆的辮子曾垂到腳踝，張婆婆長到屁股的大鬆辮剪下留到年老，直到約十年前見「水坑口都沒有整頭的了」才丟掉。一件物的報廢日期，就是一個行業的死亡日期。自梳亦然：有人四十多歲補辦（郭）、七十歲才拜神（何）、有人「馬馬虎虎」、有人無儀式而一生不婚。自梳是一段可以跨越數十年的過程，不嫁的核心是經濟計算，儀式反而可省略。
     </div>
   </div>
   <div class="cols">
@@ -1244,9 +1298,18 @@
     <div id="recapmap" aria-label="主題圖層地圖"></div>
     <p class="recap-note" id="recap-legend"></p>
   </div>
+  <details class="credits gloss-box" id="glossBox">
+    <summary id="glossSummary">全站粵語詞典陳列（展開查閱所有收錄詞彙）</summary>
+    <dl class="gloss-grid" id="glossGrid"></dl>
+  </details>
 </section>
 
 <footer>媽姐口述歷史 DH 專題
+<div class="cite-box">
+  <b>口述訪問資料來源與引用（Citation）</b><br>
+  葉漢明、盧家詠（訪問者），《香港最後一代廣東「媽姐」：口述歷史資料庫》（2018–2019），收錄於香港中文大學圖書館「香港中文大學數碼典藏」，<a href="https://repository.lib.cuhk.edu.hk/tc/collection/majie" target="_blank" rel="noopener">https://repository.lib.cuhk.edu.hk/tc/collection/majie</a>。<br>
+  授權聲明：依<a href="https://repository.lib.cuhk.edu.hk/tc/openaccess" target="_blank" rel="noopener">香港中文大學圖書館開放取用政策</a>，該數碼典藏內容採用 <b>CC BY-NC-ND（共享創意條款：署名—非商業性—禁止衍生）</b>授權；本站僅作非商業學術研究與教學展示之引用與整理，受訪者均以代稱呈現。
+</div>
 <details class="credits"><summary>照片來源與授權（42 張，展開看完整引用）</summary><ol><li><b>IMG001</b> 長洲島深井村南田坊的巷弄<span class="clic">（目標實景）</span> — 中少／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Shenjing_Nantianfang.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">中少，〈番禺黃埔深井〉，2024-02-12 16:14:03。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Shenjing_Nantianfang.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG002</b> 跑馬地藍塘道，香港日本人學校小學部校舍<span class="clic">（目標實景）</span> — Exploringlife／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_Japanese_School_Primary_Section.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Exploringlife，〈跑馬地藍塘道日本學校〉，2015-08-09 16:54:39。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Hong_Kong_Japanese_School_Primary_Section.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG003</b> 上水彩園邨<span class="clic">（目標實景）</span> — Chong Fat／Public domain <a href="https://commons.wikimedia.org/wiki/File:ChoiYuenEstate.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Chong Fat，〈上水彩園邨〉，2006-08-06。Public domain。來源：https://commons.wikimedia.org/wiki/File:ChoiYuenEstate.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG004</b> 番禺沙灣古鎮街巷<span class="clic">（目標實景）</span> — 乐夏天／CC BY 2.5 <a href="https://commons.wikimedia.org/wiki/File:%E6%B2%99%E6%B9%BE%E5%8F%A4%E9%95%87.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">乐夏天，〈番禺沙灣〉，2019-05-01 13:45:39。CC BY 2.5。來源：https://commons.wikimedia.org/wiki/File:%E6%B2%99%E6%B9%BE%E5%8F%A4%E9%95%87.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG005</b> 廣州市景<span class="clic">（地區背景）</span> — 中少／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:20190729_Guangzhou_Skyline_1.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">中少，〈廣州〉，2019-07-29 16:41:27。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:20190729_Guangzhou_Skyline_1.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG006</b> 九龍塘一帶<span class="clic">（地區背景）</span> — Wing1990hk／CC BY 3.0 <a href="https://commons.wikimedia.org/wiki/File:Kowloon_Tong_201504.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Wing1990hk，〈九龍塘（第一份工）〉，2015-04-26。CC BY 3.0。來源：https://commons.wikimedia.org/wiki/File:Kowloon_Tong_201504.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG007</b> 又一村街道<span class="clic">（地區背景）</span> — Wpcpey／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Yau_Yat_Tsuen_2019.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Wpcpey，〈又一村〉，2019-04。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Yau_Yat_Tsuen_2019.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG008</b> 太古城<span class="clic">（目標實景）</span> — Baycrest／CC BY-SA 2.5 <a href="https://commons.wikimedia.org/wiki/File:Tai_Koo_Shing.JPG" target="_blank" rel="noopener">來源</a><br><span class="cfull">Baycrest，〈太古城（現居，事頭老爺所買）〉，2005-12。CC BY-SA 2.5。來源：https://commons.wikimedia.org/wiki/File:Tai_Koo_Shing.JPG（擷取於 2026-11-25）。</span></li><li><b>IMG009</b> 順德容桂一帶<span class="clic">（地區背景）</span> — Caiguanhao／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Ronggui_Skyline_(cropped).jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Caiguanhao，〈順德〉，2016-10-08。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Ronggui_Skyline_(cropped).jpg（擷取於 2026-11-25）。</span></li><li><b>IMG010</b> 佛山祖廟一帶<span class="clic">（地區背景）</span> — xiquinhosilva／CC BY 2.0 <a href="https://commons.wikimedia.org/wiki/File:Foshan_Ancestral_Temple_39539-Foshan_(49042475643).jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">xiquinhosilva，〈佛山（舅舅家）〉，2019-09-22 11:19。CC BY 2.0。來源：https://commons.wikimedia.org/wiki/File:Foshan_Ancestral_Temple_39539-Foshan_(49042475643).jpg（擷取於 2026-11-25）。</span></li><li><b>IMG011</b> 半山住宅區<span class="clic">（地區背景）</span> — Wpcpey／CC BY 4.0 <a href="https://commons.wikimedia.org/wiki/File:Middle_Hill_Residentional_View_201504.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Wpcpey，〈半山（跟老師住）〉，2015-04-14。CC BY 4.0。來源：https://commons.wikimedia.org/wiki/File:Middle_Hill_Residentional_View_201504.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG012</b> 順德大良<span class="clic">（地區背景）</span> — Caiguanhao／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:Shunde_Rainbow_Bridge.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Caiguanhao，〈順德大良〉，2011-03-25。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:Shunde_Rainbow_Bridge.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG013</b> 尖沙咀德成街<span class="clic">（地區背景）</span> — Daivewoi Huongs／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:HK_JD_%E4%BD%90%E6%95%A6_Jordan_%E5%BE%B7%E6%88%90%E8%A1%97_Tak_Shing_Street_near_Nathan_Road_March_2020_SS2_04.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Daivewoi Huongs，〈尖沙咀德成街〉，2020-03-28 17:26:36。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:HK_JD_%E4%BD%90%E6%95%A6_Jordan_%E5%BE%B7%E6%88%90%E8%A1%97_Tak_Shing_Street_near_Nathan_Road_March_2020_SS2_04.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG014</b> 半山麥當勞道一帶<span class="clic">（地區背景）</span> — Ceeseven／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Macdonnell_Road_near_Garden_Road.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Ceeseven，〈半山麥當勞道 94 號高雲大廈〉，2017-01-16 13:53:05。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Macdonnell_Road_near_Garden_Road.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG015</b> 肇慶悅城龍母祖廟<span class="clic">（目標實景）</span> — Zhangzhugang／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Deqing_Yuecheng_Longmu_Zumiao_2013.11.16_16-22-52.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Zhangzhugang，〈肇慶龍母廟（悅城）〉，2013-11-16 16:22:52。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Deqing_Yuecheng_Longmu_Zumiao_2013.11.16_16-22-52.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG016</b> 廣州沙面大街<span class="clic">（地區背景）</span> — Renek78／CC0 <a href="https://commons.wikimedia.org/wiki/File:Shamian_Main_Street_in_September_2025.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Renek78，〈廣州沙面／東堤〉，2025-09-10 11:02:31。CC0。來源：https://commons.wikimedia.org/wiki/File:Shamian_Main_Street_in_September_2025.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG018</b> 西灣河<span class="clic">（地區背景）</span> — WiNG／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:Sai_Wan_Ho_2009.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">WiNG，〈西灣河（現居自置單位）〉，2009-07-09。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:Sai_Wan_Ho_2009.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG019</b> 淺水灣一帶<span class="clic">（地區背景）</span> — Shanghai88／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:View_of_Repulse_Bay_from_Sir_Cecil%27s_Ride.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Shanghai88，〈淺水灣（第一份工）〉，2021-04-11。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:View_of_Repulse_Bay_from_Sir_Cecil%27s_Ride.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG020</b> 尖沙咀金馬倫道<span class="clic">（地區背景）</span> — Concrdialme／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:HK_TST_night_%E9%87%91%E9%A6%AC%E5%80%AB%E9%81%93_5_Cameron_Road_%E5%A4%AA%E8%88%88%E5%BB%A3%E5%A0%B4_Tern_Plaza_Pawn_shop_sign_March-2013.JPG" target="_blank" rel="noopener">來源</a><br><span class="cfull">Concrdialme，〈金馬倫道（國際酒店對面）〉，2013-03-05 18:50:25。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:HK_TST_night_%E9%87%91%E9%A6%AC%E5%80%AB%E9%81%93_5_Cameron_Road_%E5%A4%AA%E8%88%88%E5%BB%A3%E5%A0%B4_Tern_Plaza_Pawn_shop_sign_March-2013.JPG（擷取於 2026-11-25）。</span></li><li><b>IMG021</b> 黃泥涌峽道<span class="clic">（地區背景）</span> — Wpcpey／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Wong_Nai_Chung_Gap_Road_2017.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Wpcpey，〈黃泥涌峽道〉，2017-02-11。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Wong_Nai_Chung_Gap_Road_2017.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG022</b> 馬己仙峽道一帶樓宇<span class="clic">（目標實景）</span> — Sumiouyat Yee／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:HK_ML_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E9%A6%AC%E5%B7%B1%E4%BB%99%E5%B3%BD%E9%81%93_Magazine_Gap_Road_February_2020_SS2_17.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Sumiouyat Yee，〈馬己仙峽道嘉慧園〉，2020-02-13 14:06:53。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:HK_ML_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E9%A6%AC%E5%B7%B1%E4%BB%99%E5%B3%BD%E9%81%93_Magazine_Gap_Road_February_2020_SS2_17.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG023</b> 佐敦道一帶樓宇<span class="clic">（地區背景）</span> — Wpcpey／CC BY 4.0 <a href="https://commons.wikimedia.org/wiki/File:Man_Wah_Sun_Chuen_2016.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Wpcpey，〈佐敦道文苑樓／文輝樓〉，2016-07-23。CC BY 4.0。來源：https://commons.wikimedia.org/wiki/File:Man_Wah_Sun_Chuen_2016.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG024</b> 灣仔蘭杜街<span class="clic">（地區背景）</span> — Wpcpey／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Landale_Street_201511.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Wpcpey，〈灣仔蘭杜街（現居自置）〉，2015-11-27。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Landale_Street_201511.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG025</b> 越南堤岸平西市場<span class="clic">（地區背景）</span> — Lerdsuwa／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:HCMC_Binh_Tay.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Lerdsuwa，〈越南堤岸〉，2005-09-22。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:HCMC_Binh_Tay.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG026</b> 大叻春香湖<span class="clic">（地區背景）</span> — Diane Selwyn／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_11.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Diane Selwyn，〈大叻（Da Lat）〉，2011-07-03。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_11.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG027</b> 山頂一帶<span class="clic">（地區背景）</span> — Daniel Case／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:High_West_and_Victoria_Peak_from_Victoria_Gap_(crop1).jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Daniel Case，〈香港山頂（僱主家）〉，2013-08-05。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:High_West_and_Victoria_Peak_from_Victoria_Gap_(crop1).jpg（擷取於 2026-11-25）。</span></li><li><b>IMG028</b> 紅磡觀音廟<span class="clic">（目標實景）</span> — Chong Fat／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:HK_HunghomKwunYamTemple.JPG" target="_blank" rel="noopener">來源</a><br><span class="cfull">Chong Fat，〈紅磡觀音廟／必嘉街〉，2008-06-13。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:HK_HunghomKwunYamTemple.JPG（擷取於 2026-11-25）。</span></li><li><b>IMG029</b> 江門市區<span class="clic">（地區背景）</span> — Limingqimonkey／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:%E7%9C%BA%E6%9C%9B%E6%B1%9F%E9%97%A8%E5%B8%82%E5%8C%BA(%E8%A5%BF%E5%8D%97%E6%96%B9%E5%90%91).jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Limingqimonkey，〈江門（為侄子買屋）〉，2012-07-07 19:10:24。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:%E7%9C%BA%E6%9C%9B%E6%B1%9F%E9%97%A8%E5%B8%82%E5%8C%BA(%E8%A5%BF%E5%8D%97%E6%96%B9%E5%90%91).jpg（擷取於 2026-11-25）。</span></li><li><b>IMG030</b> 台山台城步行街<span class="clic">（地區背景）</span> — Wahsaw／CC0 <a href="https://commons.wikimedia.org/wiki/File:Taicheng_pedestrian_walk_in_Taishan,_Jiangmen,_Guangdong.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Wahsaw，〈台山（桃姐原鄉）〉，2016-08-27 15:44:37。CC0。來源：https://commons.wikimedia.org/wiki/File:Taicheng_pedestrian_walk_in_Taishan,_Jiangmen,_Guangdong.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG031</b> 澳門<span class="clic">（地區背景）</span> — Mimihitam／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:Macau_skyline_2013_2.JPG" target="_blank" rel="noopener">來源</a><br><span class="cfull">Mimihitam，〈澳門（養父家）〉，2013-08-12 09:50:35。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:Macau_skyline_2013_2.JPG（擷取於 2026-11-25）。</span></li><li><b>IMG032</b> 深水埗北河街街市一帶<span class="clic">（目標實景）</span> — Wpcpey／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Pei_Ho_Street_Municipal_Services_Building_201609.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Wpcpey，〈深水埗（北河街街市一帶）〉，2016-09-17。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Pei_Ho_Street_Municipal_Services_Building_201609.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG033</b> 大埔道嘉頓一帶<span class="clic">（地區背景）</span> — Chong Fat／Public domain <a href="https://commons.wikimedia.org/wiki/File:HK_GardenCentre_ClockTower.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Chong Fat，〈大埔道（嘉頓一帶）〉，2008-01-21。Public domain。來源：https://commons.wikimedia.org/wiki/File:HK_GardenCentre_ClockTower.jpg（擷取於 2026-11-25）。</span></li><li><b>IMG034</b> 佛山祖廟<span class="clic">（目標實景）</span> — xiquinhosilva／CC BY 2.0 <a href="https://commons.wikimedia.org/wiki/File:Foshan_Ancestral_Temple_39545-Foshan_(49042476728).jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">xiquinhosilva，〈佛山祖廟〉，2019-09-22 11:22。CC BY 2.0。來源：https://commons.wikimedia.org/wiki/File:Foshan_Ancestral_Temple_39545-Foshan_(49042476728).jpg（擷取於 2026-11-25）。</span></li><li><b>IMG035</b> 番禺紫坭村內的紫坭糖廠舊址<span class="clic">（目標實景）</span> — Zhaofeng Li／CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Zini Sugar Factory building.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">Zhaofeng Li，〈番禺紫坭〉，2016-01-02。CC BY-SA 4.0。來源：https://commons.wikimedia.org/wiki/File:Zini Sugar Factory building.jpg（擷取於 2026-11-26）。</span></li><li><b>IMG036</b> 西環太平戲院觀眾席（1909 年）<span class="clic">（已拆場所舊照）</span> — The Hong Kong Heritage Museum／Public domain <a href="https://commons.wikimedia.org/wiki/File:Taiping_Theatre_1909.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">The Hong Kong Heritage Museum，〈西環太平戲院觀眾席（1909 年）〉，1909。Public domain。依香港《版權條例》（第 528 章）附表 2 第 13(2)(c) 段及經《1972 年版權（香港）樞密院令》（1972 年 12 月 12 日生效）延伸適用於香港的《1956 年版權法令》附表 7 第 2 段，1972 年 12 月 12 日之前拍攝的照片，保護期為拍攝之曆年年終起計 50 年；本照片攝於 1909 年，已於 1959 年屆滿。來源：https://commons.wikimedia.org/wiki/File:Taiping_Theatre_1909.jpg（擷取於 2026-11-26）。</span></li><li><b>IMG037</b> 普慶戲院舊址紀念牌（油麻地彌敦道 382 號）<span class="clic">（已拆場所舊照）</span> — Albert Law Rentoa／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:HK_油麻地_Yau_Ma_Tei_彌敦道_382_Nathan_Road_1929-1957_old_Po_Hing_Theatre_history_sign_photo_provided_by_鄭寶鴻_Mr_Cheng_Po_Hung_Apr-2013.JPG" target="_blank" rel="noopener">來源</a><br><span class="cfull">Albert Law Rentoa，〈普慶戲院舊址紀念牌〉，2013-04-16 18:20:22。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:HK_油麻地_Yau_Ma_Tei_彌敦道_382_Nathan_Road_1929-1957_old_Po_Hing_Theatre_history_sign_photo_provided_by_鄭寶鴻_Mr_Cheng_Po_Hung_Apr-2013.JPG（擷取於 2026-11-26）。</span></li><li><b>IMG038</b> 高陞戲院原址：西環皇后大道西 117 號，現為僑發大廈<span class="clic">（已拆場所舊照）</span> — Hea72septs／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:HK_SYP_Queen's_Road_West_僑發大廈_Kiu_Fat_Building_甘雨街_Kom_U_Street_2.JPG" target="_blank" rel="noopener">來源</a><br><span class="cfull">Hea72septs，〈高陞戲院原址：西環皇后大道西 117 號，現為僑發大廈〉，2009-09-20 11:25:06。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:HK_SYP_Queen's_Road_West_僑發大廈_Kiu_Fat_Building_甘雨街_Kom_U_Street_2.JPG（擷取於 2026-11-26）。</span></li><li><b>IMG039</b> 利舞臺（利舞台戲院）1930 年代舊照<span class="clic">（已拆場所舊照）</span> — 作者不詳／Public domain（依 Cap.528 附表2 第13(2)(c) 段及《1956 年版權法令》附表 7 第 2 段） <a href="https://gwulo.com/media/17811" target="_blank" rel="noopener">來源</a><br><span class="cfull">〈利舞臺（利舞台戲院）1930 年代舊照〉，1930s。作者不詳。依香港《版權條例》（第 528 章）附表 2 第 13(2)(c) 段及經《1972 年版權（香港）樞密院令》（1972 年 12 月 12 日生效）延伸適用於香港的英國《1956 年版權法令》（附表 7 第 2 段過渡規定），1972 年 12 月 12 日之前拍攝的照片，保護期為拍攝之曆年年終起計 50 年，與是否發表無關；本照片攝於 1930 年代，保護期至遲於 1989 年屆滿，屬公有領域。來源：https://gwulo.com/media/17811（擷取於 2026-11-26）。</span></li><li><b>IMG041</b> 利舞臺舞台對聯（原院文物，博物館展出）<span class="clic">（已拆場所遺物）</span> — Chong Fat／Public domain <a href="https://commons.wikimedia.org/wiki/File:LeeTheatre_PairOfScrolls.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">利舞臺舞台對聯文物照片，Chong Fat 攝（2006）。Public domain。來源：https://commons.wikimedia.org/wiki/File:LeeTheatre_PairOfScrolls.jpg（擷取於 2026-12-03）</span></li><li><b>IMG042</b> 利舞臺文物展覽一角（香港文化博物館）<span class="clic">（已拆場所遺物）</span> — xiaowei／CC BY-SA 2.5 <a href="https://commons.wikimedia.org/wiki/File:HK_Lee_Theatre_in_Museum.jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">香港文化博物館利舞臺展覽一角，xiaowei 攝（2006-04-01）。CC BY-SA 2.5。來源：https://commons.wikimedia.org/wiki/File:HK_Lee_Theatre_in_Museum.jpg（擷取於 2026-12-03）</span></li><li><b>IMG043</b> 太平戲院 1:50 模型（1930 年代，香港文化博物館展品）<span class="clic">（已拆場所遺物）</span> — Mk2010／CC BY-SA 3.0 <a href="https://commons.wikimedia.org/wiki/File:Model_of_the_Tai_Ping_Theatre,_1930s_(Hong_Kong).jpg" target="_blank" rel="noopener">來源</a><br><span class="cfull">太平戲院 1930 年代 1:50 模型（香港文化博物館展品），Mk2010 攝（2012-10-03）。CC BY-SA 3.0。來源：https://commons.wikimedia.org/wiki/File:Model_of_the_Tai_Ping_Theatre,_1930s_(Hong_Kong).jpg（擷取於 2026-12-03）</span></li><li><b>IMG044</b> 電影《離鄉情淚》劇照：丁瑩飾媽姐（白衣黑褲制服）<span class="clic">（大眾想象・劇照）</span> — 《華僑日報》1962-11-19／Public domain（1972 年 12 月 12 日前拍攝，依《1956 年版權法令》附表 7 第 2 段） <a href="https://sls.hkpl.gov.hk/digital-collection/tc/collection_old-hk-newspapers.html" target="_blank" rel="noopener">來源</a><br><span class="cfull">電影《離鄉情淚》劇照，丁瑩飾媽姐。載於《華僑日報》1962 年 11 月 19 日（館藏編目 NPWK19621119，出版者：香港華僑日報有限公司），原報章圖注：「（圖：丁瑩在「離鄉情淚」中飾演媽姐）」。報章照片無個人署名，屬 1972 年 12 月 12 日之前拍攝的照片，依香港《版權條例》（第 528 章）附表 2 第 13(2)(c) 段及《1956 年版權法令》附表 7 第 2 段過渡規定，保護期為拍攝之曆年年終起計 50 年，版權已於 2012 年屆滿；取自香港公共圖書館多媒體資訊系統（MMIS）香港舊報紙館藏（擷取於 2026-12-03）。</span></li></ol><p class="cnote">照片依 CC BY / CC BY-SA / CC0 / 公眾領域使用，已逐張列明作者、授權、來源與擷取日期。已拆場所舊照（IMG036、IMG039）依香港《版權條例》（第 528 章）附表 2 第 13(2)(c) 段及經《1972 年版權（香港）樞密院令》（1972 年 12 月 12 日生效）延伸適用於香港的英國《1956 年版權法令》附表 7 第 2 段過渡規定：1972 年 12 月 12 日之前拍攝的照片，保護期為拍攝之曆年年終起計 50 年，均業已屆滿。IMG044 為 1962 年 11 月 19 日《華僑日報》刊出的照片，屬 1972 年 12 月 12 日之前拍攝的照片，依同段及《1956 年版權法令》附表 7 第 2 段過渡規定，保護期為拍攝之曆年年終起計 50 年，已於 2012 年屆滿。IMG041–043 為 Wikimedia Commons 公有領域／CC 授權文物照。</p></details>
 </footer>
 
@@ -1696,8 +1759,12 @@ PEOPLE.forEach(name => {
   if (!grid) return;
   const cnt = {};
   DATA.stations.forEach(q => { cnt[q.person] = (cnt[q.person] || 0) + 1; });
+  const PERSON_COLORS = {
+    '凌婆婆':'#8a6d3b', '劉婆婆':'#a05a1c', '吳婆婆':'#4e79a7', '何婆婆':'#6a958a',
+    '張婆婆':'#9b6b9e', '郭婆婆':'#b5563f', '黃婆婆':'#4a7c59', '鄭婆婆':'#708090', '桃姐':'#c47a5b'
+  };
   grid.innerHTML = DATA.people.map(name =>
-    `<button class="whocard" data-p="${esc(name)}" title="在地圖上看${esc(name)}的軌跡">` +
+    `<button class="whocard" data-p="${esc(name)}" style="--pc:${PERSON_COLORS[name] || '#8a5a2b'}" title="在地圖上看${esc(name)}的軌跡">` +
     `<span class="won">${esc(name)}</span><span class="wmeta">${cnt[name] || 0} 個軌跡站・看她的一生 ↓</span></button>`
   ).join('');
   grid.addEventListener('click', e => {
@@ -1706,6 +1773,8 @@ PEOPLE.forEach(name => {
     setPerson(b.dataset.p);
     animateScrollTo(1);
   });
+  const enterBtn = document.getElementById('enterMapBtn');
+  if (enterBtn) enterBtn.addEventListener('click', () => { setPerson(null); animateScrollTo(1); });
 })();
 
 // scrollytelling：以捲動位置決定階段（視口中央落在哪個 step）——確定性計算，無 observer 進出競態
@@ -1738,9 +1807,9 @@ document.addEventListener('keydown', ev => {
   }
 });
 
-// 地圖右下角：跳到 T1 文本
+// 地圖右下角：跳到導言
 document.getElementById('toT1').onclick = () =>
-  document.getElementById('t1').scrollIntoView({behavior:'smooth'});
+  document.getElementById('intro').scrollIntoView({behavior:'smooth'});
 
 // 縮放控制：＋／−／滑桿
 const zr = document.getElementById('zrange');
@@ -1936,7 +2005,7 @@ document.querySelectorAll('.stats, .thesis, .card, .placeholder')
   const GLOSS = {
     '打住家工':'寄住僱主家中幫傭，俗稱「住家工」——媽姐的主要工作形態',
     '一腳踢':'所有家務一人包辦：煮飯、洗熨、湊仔、打雜全部自己來',
-    '包水腳':'僱主包船費旅費的受僱條件（水腳＝路費），常見於遠埠傭工',
+    '包水腳':'遠埠傭工常見的安排（水腳＝路費）：由同鄉或介紹人先免息墊支船費旅費，到埠找到工後再慢慢還清',
     '自梳':'女性立誓終身不嫁的風俗：把長辮挽成雲髻、在神前起誓',
     '梳起':'即「自梳」——拜神起誓不嫁，髻邊簪白蘭或茉莉',
     '簪花':'梳起儀式的一環：在髻邊插上白蘭或茉莉',
@@ -1968,8 +2037,21 @@ document.querySelectorAll('.stats, .thesis, .card, .placeholder')
     '雲髻':'自梳女性把長辮挽成盤於頭頂或腦後的髮髻，為終身不嫁的標記',
     '擺酒':'粵語：設宴請客，部分媽姐在自梳上頭或大壽時會擺酒宴請親友姊妹',
     '老爺':'粵語：舊時住家工對男僱主（男主人）的尊稱',
-    '任劍輝':'香港粵劇名伶（1913–1989），與白雪仙合稱「任白」，深受昔日媽姐戲迷愛戴'
+    '任劍輝':'香港粵劇名伶（1913–1989），與白雪仙合稱「任白」，深受昔日媽姐戲迷愛戴',
+    '招牌衫':'外人對媽姐白衣黑褲大襟衫的俗稱；張婆婆稱出門必穿白衣，在家則可穿間條大襟衫',
+    '住年妹':'十多歲的女僕，多為主家年幼少爺小姐近身，負責裝煙、倒痰罐、按肩等，通常只供住宿與膳食',
+    '僱仔':'媽姐對自己受僱照顧的僱主子女（少爺、小姐）的稱呼',
+    '下欄':'粵語：正薪以外由客人或主家賞賜的小費，凌婆婆曾靠它存錢防病',
+    '咕喱房':'昔日三五位同業姊妹合租落腳的房間，沒工做時可暫住互相照應'
   };
+  // 渲染結論章節的「全站粵語詞典陳列」
+  const gGrid = document.getElementById('glossGrid');
+  const gSum = document.getElementById('glossSummary');
+  if (gGrid){
+    const keys = Object.keys(GLOSS);
+    if (gSum) gSum.textContent = '全站粵語詞典陳列（共 ' + keys.length + ' 詞，展開查閱）';
+    gGrid.innerHTML = keys.map(k => '<div class="gloss-item"><dt>' + k + '</dt><dd>' + GLOSS[k] + '</dd></div>').join('');
+  }
   const terms = Object.keys(GLOSS).sort((a,b) => b.length - a.length);  // 長詞優先，免「事頭婆」被「事頭」截走
   const reG = new RegExp('(' + terms.join('|') + ')', 'g');
   const reT = new RegExp(terms.join('|'));

@@ -167,7 +167,9 @@ button{font:inherit;color:inherit}
   <main id="stage" aria-live="polite"></main>
 
 <style>
-.flip{perspective:1400px}
+.flip{perspective:1400px;cursor:pointer}
+.flip:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+.rehint{margin:12px 0 0;font-size:13px;color:var(--muted)}
 .flip-in{display:grid;transition:transform .65s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
 .flip-in.on{transform:rotateY(180deg)}
 .face{grid-area:1/1;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -232,7 +234,7 @@ button{font:inherit;color:inherit}
   .stamp{font-size:15px}
 }
 </style>
-  <p class="credit">情節改編自 2018–2019 年媽姐口述歷史訪談（葉漢明、盧家詠）。人物均用化名，年份為估算。遊戲中的抉擇組合屬虛構，用來呈現真實人生的多種可能。</p>
+  <p class="credit">情節改編自葉漢明、盧家詠訪問之《香港最後一代廣東「媽姐」：口述歷史資料庫》（香港中文大學圖書館數碼典藏，2018–2019；CC BY-NC-ND 開放取用）。人物均用化名，年份為估算，遊戲中的抉擇組合屬虛構，用以呈現真實人生的多種可能。</p>
 </div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <noscript><p style="text-align:center">這個遊戲需要啟用 JavaScript。</p></noscript>
@@ -267,7 +269,7 @@ const GLOSS = {
   '一腳踢':'一個人包辦煮飯、洗衫、打掃、湊仔等全部家務。',
   '湊仔':'粵語，照顧小孩。',
   '事頭婆':'粵語，女主人、女僱主。',
-  '水腳':'粵語，旅費、船費。',
+  '水腳':'粵語，旅費、船費。「包水腳」多指由同鄉先免息墊支船費，到埠打工後再慢慢還清。',
   '水客':'往來兩地、替人捎帶錢物的人。',
   '梳起':'即「自梳」：把長辮挽成髻，在神前立誓終身不嫁。',
   '簪花':'梳起儀式中，在髻邊簪上白蘭或茉莉，是禮成的一環。',
@@ -278,18 +280,18 @@ const GLOSS = {
 };
 
 const MYTHS = {
-  t1:{q:'媽姐都是因為「鄉下太窮」，才單程逃離家鄉來香港？',
-      a:'離鄉的路線多元：有人經廣州到香港，有人下南洋，也有人因戰火走難。她們與原鄉的關係一直延續，寄錢、回鄉拜神、買屋，都是延續的方式。'},
-  t2:{q:'媽姐一生只服侍一戶人家，跟僱主「就像一家人」？',
-      a:'親密與階序並存。有人一做數十年，也有人為工資與環境多次轉工。桃姐晚年在安老院，要人叫她「契媽」，仍守著傭人身份的界線。'},
-  t3:{q:'媽姐全都在年輕時隆重「自梳」擺酒、立誓不嫁？',
-      a:'九位受訪者中，只有兩三位有正式儀式。儀式形式多樣，戰亂時多有省略；「不嫁」的核心，是經濟自主。'},
-  t5:{q:'媽姐每天埋頭苦幹，生活枯燥，沒有社交與娛樂？',
-      a:'她們看大戲、去旅行、喝咖啡。六十多位媽姐穿白衣黑褲為姊妹送殯，是一次集體的身份展示。'},
-  money:{q:'昔日女傭月薪只有十幾、幾十元，根本不可能買樓？',
-      a:'工資逐步上升、姊妹埋會、僱主無息借貸，共同促成置業，把傭工的勞動轉成晚年的資產。'},
-  t4:{q:'媽姐沒有子女，晚年只能孤苦無依、擠在「{{姑婆屋}}」？',
-      a:'她們以姊妹合資申請公屋、前僱主置業安置、自置單位出租與自住、宗教群體照顧等方式，重建自己的居所。'}
+  t1:{q:'出了洋、離了鄉，就等於跟原鄉斷了聯繫？',
+      a:'沒有斷，只是換了方式維繫。吳婆婆放棄親戚滿布的新加坡、偏選香港，只為方便常回家照看弟妹；黃婆婆在越南初期更由同鄉把工錢直接捎回給父母，原鄉始終是她們的牽掛。'},
+  t2:{q:'住家工包食包住，是不是就沒有「下班」這回事？',
+      a:'確實沒有固定紅日假，但她們自有原則：吳婆婆帶少爺到三十歲，少爺成親時仍堅持不讓對方跪下敬茶（「你有錢請我呀」）；張婆婆遇不合理僱主便果斷辭工，守規矩，也守住尊嚴。'},
+  t3:{q:'不辦「{{梳起}}」儀式，就不算真正的自梳女？',
+      a:'張婆婆坦言六十多位單身姊妹裡「梳起的比不梳起的少」。郭婆婆直說「沒有文化只會嫁窮人，我不如自己捱」，劉婆婆把結婚念頭「像鎅豆腐一樣鎅斷」——撐起不嫁的是經濟底氣，而非一紙儀式。'},
+  t5:{q:'白衣黑褲與長辮，只是僱主規定的工作制服？',
+      a:'外人叫它「招牌衫」：出門穿白衣黑褲、在家可穿間條大襟衫，放假合照也會換穿紗綢。鄭婆婆的辮曾垂到腳踝、何婆婆剪辮後改梳 S 髻，張婆婆更把剪下的辮留到年老，直到水坑口無人整頭才丟掉。'},
+  money:{q:'人工寄回鄉又拿去「{{埋會}}」，自己還能剩下什麼？',
+      a:'吳婆婆專買隔夜麵包、張婆婆連麵包也不捨得買，靠「有入沒出」加上僱主無息借款與姊妹合資，把月薪滾成磚屋與自置單位；不過標會亦有會頭捲款風險，而桃姐則把薪金拿來買好餸、飲茶派貼士，換取尊重。'},
+  t4:{q:'離開主人家那天，沒有子女的人誰來照應？',
+      a:'答案不只一種：不識字的劉婆婆靠「一張嘴」問路，借凌婆婆身份證合申公屋；吳婆婆獲鄉里免租住屋看門口、侄兒又在鄉下置業；也有人獲僱主買樓、自置放租，或投靠{{齋堂}}與安老院。'}
 };
 
 const ENDINGS = {
@@ -300,7 +302,7 @@ const ENDINGS = {
        story:'六十多位姊妹靠{{埋會}}合資，買下黃大仙一間磚屋。沒有子女，就由姊妹彼此照應。',
        you:'你搬進姊妹們埋會合資買下的磚屋。'},
   kwok:{name:'郭婆婆', place:'灣仔蘭杜街',
-       story:'{{事頭婆}}借她四萬元，不收利息，每月從工資扣還。她買下蘭杜街一個約四百呎的兩房單位，放租十四年。',
+       story:'{{事頭婆}}無息借錢給她，每月從工資扣還。她買下蘭杜街一個約四百呎的兩房單位，放租給港大學生十四年，租金賺回樓價。',
        you:'你用事頭婆的無息借款買下單位，成了晚年的家。'},
   cheung:{name:'張婆婆', place:'西灣河',
        story:'一份工做了四十二年。晚年，她住在自己買下的西灣河單位。',
@@ -521,7 +523,7 @@ const SCENES = [
     {label:'經廣州，南下香港', fx:{home:1,self:1}, set:s=>{s.path='hk'}, log:'經廣州南下香港',
      who:'劉婆婆、張婆婆', echo:'劉婆婆先寄住在佛山的舅舅家，約 1947 年才到香港；來自番禺紫坭的張婆婆，約 1949 年來港。'},
     {label:'「包水腳」下南洋，去越南堤岸', fx:{self:2}, set:s=>{s.path='vn'}, log:'「包水腳」去越南堤岸',
-     who:'黃婆婆', echo:'「十七歲『包水腳』去越南堤岸，一去三十多年。」她在堤岸養成了喝咖啡的習慣，說沒有咖啡就不行。'},
+     who:'黃婆婆', echo:'十七歲由番禺同鄉免息墊支「水腳」去越南堤岸（找到工再慢慢還），一去三十多年。她在堤岸養成了喝咖啡的習慣，說沒咖啡喝就糟了。'},
     {label:'跟同村姊妹，先去澳門', fx:{sis:2}, set:s=>{s.path='mo'}, log:'隨姊妹先到澳門',
      who:'訪談整理', echo:'離鄉的路不只一條：有人經廣州到香港，有人下南洋，也有人先落腳澳門，再輾轉南下。'}
   ]
@@ -561,9 +563,9 @@ const SCENES = [
   prompt:'留，還是走？',
   choices:[
     {label:'留下，守住這頭家', fx:{boss:2}, set:s=>{s.flags.loyal=true}, log:'留在原僱主家',
-     who:'何婆婆、張婆婆', echo:'何婆婆在又一村同一戶人家做了約五十年；張婆婆一份工做了四十二年。'},
+     who:'何婆婆、吳婆婆', echo:'何婆婆在又一村同一戶人家做了約五十年；吳婆婆從七天大帶少爺到三十歲，少爺成親時仍堅持不讓對方跪下敬茶：「你有錢請我呀。」'},
     {label:'轉工，向更高的人工走', fx:{sav:2,self:1}, set:s=>{s.flags.moved=true}, log:'轉工求高薪',
-     who:'訪談整理', echo:'親密與階序並存。有人一做數十年，也有人為了工資和環境，一次又一次轉工。'}
+     who:'郭婆婆、劉婆婆', echo:'郭婆婆在淺水灣只做兩個月便走，再由金馬倫道七十五元跳到黃泥涌峽道一百元；劉婆婆則由同鄉在巷口接頭，一口氣從十五元跳到五十元。'}
   ]
 },
 {
@@ -577,7 +579,7 @@ const SCENES = [
     {label:'跟姊妹「埋會」，合力儲錢', fx:{sis:2,sav:1}, set:s=>{s.flags.hui=true}, log:'與姊妹埋會',
      who:'訪談整理', echo:'{{埋會}}是姊妹之間的互助儲蓄。六十多位姊妹靠埋會合資，買下了黃大仙一間磚屋。'},
     {label:'自己存進銀行', fx:{sav:2,self:1}, log:'自己存錢',
-     who:'訪談整理', echo:'工資一步步上升，儲蓄才成為可能。有人日後買樓，就是每月從人工裡扣還。'}
+     who:'吳婆婆、凌婆婆', echo:'吳婆婆 1944 年初薪二十元加米票，專買一毫兩個的隔夜麵包省錢；凌婆婆出糧全寄回鄉，靠客人賞的「下欄」小費存錢防病。'}
   ]
 },
 { id:'m2', type:'myth', ch:1, myth:'t2' },
@@ -590,7 +592,7 @@ const SCENES = [
     {label:'擺酒梳起：挽髻、簪花、神前立誓', fx:{sis:2,self:1}, set:s=>{s.flags.combed=true}, log:'擺酒梳起',
      who:'何婆婆', echo:'儀式中在髻邊{{簪花}}，是禮成的一環。不過九位受訪者中，只有兩三位有正式儀式；何婆婆約七十歲才拜神梳起，那套衣服她一直保留著。'},
     {label:'不擺儀式，推掉婚事，繼續打工', fx:{self:2,sav:1}, log:'不擺儀式，決定不嫁',
-     who:'訪談整理', echo:'戰亂中儀式多有省略，但「不嫁」的選擇延續下來，核心是經濟自主。幾位婆婆都說，結婚就要交出收入，也失去自由。'},
+     who:'郭婆婆', echo:'郭婆婆被姐姐安排相親，一個打破茶杯賴她、另一個要她婚後賣涼茶，她乾脆拒絕：「我有工作，住得好，又沒有人管我，喜歡花多些可以，少一點又可以。」'},
     {label:'答應婚事，辭工回鄉',
      alt:'你辭了工，回鄉成親。從此，工錢不再由自己支配。幾位婆婆都說過，嫁了人，就要交出收入、失去自由。這是另一種人生，但不是這些媽姐選擇的路。'}
   ]
@@ -600,8 +602,8 @@ const SCENES = [
   id:'t5a', type:'choice', ch:3, year:1966, wage:100, place:workPlace, pic:s=>s.path==='vn'?'house':'opera',
   title:'放假日',
   text:s=> s.path==='vn'
-    ? '<p>難得放一天假。你換上白衫黑褲出門，街角的咖啡店已經開門。</p>'
-    : '<p>難得放一天假。你換上漿得筆挺的白衫黑褲出門。</p>',
+    ? '<p>難得放一天假。你換上一身乾淨整齊的衣裳出門，街角的咖啡店已經開門。</p>'
+    : '<p>難得放一天假。你換上一身乾淨整齊的衣裳出門。</p>',
   prompt:'這一天，你怎樣過？',
   choices:[
     {label:'去戲院看大戲', when:s=>s.path!=='vn', fx:{sis:1,sav:-1}, log:'去戲院看大戲',
@@ -609,11 +611,11 @@ const SCENES = [
     {label:'坐七個鐘頭車，去大叻度假', when:s=>s.path==='vn', fx:{self:1,sav:-1}, log:'去大叻度假',
      who:'黃婆婆', echo:'黃婆婆常坐七小時車去大叻度假。說起在越南養成的咖啡癮，她說：「沒咖啡喝就糟了。」'},
     {label:'約姊妹飲茶、去旅行', fx:{sis:2,sav:-1}, log:'與姊妹飲茶、旅行',
-     who:'訪談整理', echo:'看大戲、旅行、喝咖啡，媽姐的生活並不只有工作。'},
+     who:'張婆婆', echo:'張婆婆與六十多位姊妹合買青山「淨苑」，放假便聚在一起炒粉、煲粥、煮齋、打麻雀，有時連老闆也一同帶去走走。'},
     {label:'跟老爺一家去看戲', when:s=>s.path!=='vn', fx:{boss:1}, log:'隨僱主一家看戲',
      who:'何婆婆', echo:'何婆婆記得利舞臺，是老爺買票帶她去看的。親密與階序，坐在同一個戲院裡。'},
     {label:'不出門了，把錢省下來', fx:{sav:1}, log:'省錢不出門',
-     who:'訪談整理', echo:'積蓄、寄錢與埋會，是她們日後自立的物質基礎。'}
+     who:'鄭婆婆、何婆婆', echo:'鄭婆婆一輩子不打牌，放工買布自學裁大襟衫、捲盤扣；何婆婆也不愛逛街，做完家務便雙冷織毛衣寄回鄉、縫餐椅套。'}
   ]
 },
 {
@@ -623,9 +625,9 @@ const SCENES = [
   prompt:'留，還是剪？',
   choices:[
     {label:'留住長辮，繼續穿白衫黑褲', fx:{sis:1}, set:s=>{s.flags.braid=true}, log:'留住長辮',
-     who:'訪談整理', echo:'長辮與白衫黑褲，既是工作的制服，也是媽姐的身份標記。'},
+     who:'鄭婆婆、張婆婆', echo:'鄭婆婆說昔日買清油塗頭髮，長辮會烏黑發亮；張婆婆說有些姊妹嫌辮子不夠厚，還會去水坑口買頭髮來駁。'},
     {label:'剪掉長辮', fx:{self:1}, log:'剪掉長辮',
-     who:'張婆婆', echo:'張婆婆的長辮垂到腳踝。剪下之後，她把辮子留了十年，直到再沒有人替人梳頭，才把它丟掉。'}
+     who:'鄭婆婆、張婆婆', echo:'鄭婆婆的大鬆辮曾垂到腳踝，後來不流行便剪了；張婆婆長到屁股的辮子剪下後一直留到年老，直到約十年前見水坑口再無人整頭，才把它丟掉。'}
   ]
 },
 {
@@ -664,11 +666,11 @@ const SCENES = [
 {
   id:'loan', type:'choice', ch:4, year:1978, place:workPlace, pic:'estate', when:s=>s.stats.boss>=3,
   title:'事頭婆的提議',
-  text:()=>'<p>{{事頭婆}}知道你想有個自己的地方，對你說：「我借四萬蚊俾你，唔收利息，每個月喺人工度扣。」</p>',
+  text:()=>'<p>{{事頭婆}}知道你想有個自己的地方，對你說：「我無息借筆錢俾你買樓花，每個月喺人工度扣。」</p>',
   prompt:'你接受嗎？',
   choices:[
     {label:'接受，借錢買樓', fx:{sav:2,boss:1}, set:s=>{s.flags.loan=true}, log:'接受無息借款買樓',
-     who:'郭婆婆', echo:'郭婆婆向事頭婆借了四萬元，不收利息，每月從工資扣還，買下灣仔蘭杜街一個約四百呎的兩房單位，放租十四年。'},
+     who:'郭婆婆', echo:'郭婆婆靠自己的積蓄加上事頭婆的無息借款（每月扣工資、再靠做會存錢還清），買下灣仔蘭杜街約四百呎的兩房單位，放租給港大學生十四年。'},
     {label:'謝過好意，不想欠人情', fx:{self:1}, log:'婉拒借款',
      who:'訪談整理', echo:'工資上升、姊妹埋會、僱主借貸，不同的路，都可能通往一個自己的居所。'}
   ]
@@ -802,23 +804,56 @@ function choose(sc, c){
 }
 
 /* ---------- 迷思卡 ---------- */
-const mythHTML = m => `<div class="flip"><div class="flip-in" id="flipIn">
-   <div class="face f"><span class="seal">迷思</span><p class="mq">${rich(m.q)}</p></div>
-   <div class="face b" aria-hidden="true"><span class="seal">實況</span><p class="ma">${rich(m.a)}</p></div></div></div>`;
-function flip(){ const f = $('flipIn'); f.classList.add('on'); f.querySelector('.f').setAttribute('aria-hidden','true'); f.querySelector('.b').removeAttribute('aria-hidden'); }
+const mythHTML = m => `<div class="flip" id="flipBox" role="button" tabindex="0" aria-pressed="false" aria-label="迷思翻轉卡，點擊可正反翻面"><div class="flip-in" id="flipIn">
+   <div class="face f"><span class="seal">迷思</span><p class="mq">${rich(m.q)}</p><p class="rehint">點卡片或下方按鈕翻面 ↻</p></div>
+   <div class="face b" aria-hidden="true"><span class="seal">實況</span><p class="ma">${rich(m.a)}</p><p class="rehint">再點一下可翻回題目 ↻</p></div></div></div>`;
+function toggleFlip(){
+  const f = $('flipIn'), box = $('flipBox');
+  if (!f) return false;
+  const on = f.classList.toggle('on');
+  if (box) box.setAttribute('aria-pressed', on ? 'true' : 'false');
+  f.querySelector('.f').setAttribute('aria-hidden', on ? 'true' : 'false');
+  f.querySelector('.b').setAttribute('aria-hidden', on ? 'false' : 'true');
+  return on;
+}
+function bindFlipCard(onToggle){
+  const box = $('flipBox');
+  if (!box) return;
+  const run = e => {
+    if (e.target && e.target.closest && e.target.closest('.term')) return;
+    const on = toggleFlip();
+    if (onToggle) onToggle(on);
+  };
+  box.addEventListener('click', run);
+  box.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){
+      if (e.target && e.target.classList && e.target.classList.contains('term')) return;
+      e.preventDefault(); run(e);
+    }
+  });
+}
 
 function renderMyth(sc){
+  let seen = false;
   stage.innerHTML =
    `<article class="card myth">
       <div class="paper">${mythHTML(MYTHS[sc.myth])}</div>
       <div class="pants" id="pants"><p class="hint">你也這樣以為嗎？翻過來，看口述怎麼說。</p><button type="button" class="go" id="flipBtn">翻過來</button></div>
     </article>`;
-  $('flipBtn').addEventListener('click', ()=>{
-    flip();
-    $('pants').innerHTML = `<p class="hint">「${CHAPTERS[sc.ch]}」一章完。</p><button type="button" class="go" id="next">下一章</button>`;
-    $('next').addEventListener('click', advance);
-    focusFirst();
-  });
+  const updatePants = on => {
+    if (!seen && on){
+      seen = true;
+      $('pants').innerHTML = `<p class="hint">「${CHAPTERS[sc.ch]}」一章完。</p><div class="acts"><button type="button" class="go" id="next">下一章</button><button type="button" class="go line" id="reflipBtn">翻回題目 ↻</button></div>`;
+      $('next').addEventListener('click', advance);
+      $('reflipBtn').addEventListener('click', () => updatePants(toggleFlip()));
+      focusFirst();
+    } else if (seen){
+      const rb = $('reflipBtn');
+      if (rb) rb.textContent = on ? '翻回題目 ↻' : '再看實況 ↻';
+    }
+  };
+  $('flipBtn').addEventListener('click', () => updatePants(toggleFlip()));
+  bindFlipCard(updatePants);
 }
 
 /* ---------- 開場 ---------- */
@@ -863,6 +898,7 @@ function renderEnding(){
   if (S.flags.fromVn) extra.push('你從堤岸帶回來的，還有一輩子的咖啡癮。');
   if (S.flags.boughtHome) extra.push('江門那間屋，是你一份一份人工寄回去的。');
   if (S.flags.braid) extra.push('那條長辮，你一直留著。');
+  if (st.home >= 4) extra.push('像吳婆婆一樣，你一生牽掛著鄉下親人，鄉里與後輩也都記著你的情分。');
   stage.innerHTML =
    `<article class="card">
       <figure class="pic">${svgWrap(picEstate(true), '黃昏的屋邨，其中一扇窗亮著')}</figure>
@@ -882,11 +918,20 @@ function renderEnding(){
         <p class="h3">六種晚年，你找到了${numCN(found.length)}種</p>
         <ul class="found">${ENDING_ORDER.map(k=>{ const got = found.includes(k);
           return `<li class="${k===S.ending?'got now':got?'got':''}">${icon('house')}<span>${got?ENDINGS[k].name:'還未找到'}</span></li>`; }).join('')}</ul>
-        <div class="acts"><button type="button" class="go" id="again">再走一次</button><a class="go line" href="./" target="_top">回到網站</a></div>
+        <div class="acts"><button type="button" class="go" id="again">再走一次</button><button type="button" class="go line" id="toCoda">前往結論 ↓</button></div>
       </div>
     </article>`;
-  $('flipBtn').addEventListener('click', e=>{ flip(); e.currentTarget.remove(); });
+  const syncEndFlip = on => {
+    const fb = $('flipBtn');
+    if (fb) fb.textContent = on ? '翻回題目 ↻' : '翻過來看實況';
+  };
+  $('flipBtn').addEventListener('click', () => syncEndFlip(toggleFlip()));
+  bindFlipCard(syncEndFlip);
   $('again').addEventListener('click', ()=>{ S = fresh(); advance(); });
+  $('toCoda').addEventListener('click', ()=>{
+    if (window.parent !== window) post({type:'mamajie-coda'});
+    else location.href = './#coda';
+  });
   after(true);
 }
 
