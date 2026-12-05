@@ -163,9 +163,12 @@ button{font:inherit;color:inherit}
 .flip{perspective:1400px}
 .flip-in{display:grid;transition:transform .65s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
 .flip-in.on{transform:rotateY(180deg)}
-.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face.b{transform:rotateY(180deg)}
-.flip-in.on .f,.flip-in:not(.on) .b{pointer-events:none}
+.face{grid-area:1/1;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.f{transform:rotateY(0deg);transition:opacity .2s ease .15s,visibility 0s linear 0s}
+.face.b{transform:rotateY(180deg);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.flip-in.on .face.f{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s linear .18s}
+.flip-in.on .face.b{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease .18s,visibility 0s linear 0s}
+.flip-in:not(.on) .face.b{pointer-events:none}
 .seal{display:inline-grid;place-items:center;width:46px;height:46px;margin:0 0 14px;border:3px solid var(--red);color:var(--red);font-weight:900;font-size:15px;line-height:1.1;text-align:center;transform:rotate(-4deg)}
 .b .seal{background:var(--red);color:#fff}
 .mq{font-size:25px;font-weight:700;line-height:1.6;max-width:20em;text-wrap:balance}
@@ -314,7 +317,7 @@ function picVillage(big){
   return `<rect width="800" height="300" fill="url(#gSky)"/>
    <circle cx="${big?560:640}" cy="${big?120:72}" r="${big?92:34}" fill="#F4DDAA"/>
    <path d="M0 160C120 118 220 150 320 134S520 108 640 138 760 150 800 140V300H0Z" fill="#B3CDBD"/>
-   <g transform="translate(36 112)"><rect x="0" y="40" width="190" height="72" fill="#D8CDB7"/>
+   <g transform="translate(115 112)"><rect x="0" y="40" width="190" height="72" fill="#D8CDB7"/>
     <path d="M0 40l24-18v18l24-18v18l24-18v18l24-18v18l24-18v18l24-18v18l24-18v18l22-16v16Z" fill="#B9A88A"/>
     <rect x="150" y="-58" width="16" height="98" fill="#C4B597"/><rect x="150" y="-58" width="16" height="7" fill="#C8312A"/>${win}</g>
    <path d="M0 198C150 170 260 192 400 182S640 164 800 188V300H0Z" fill="#8BB49A"/>
@@ -390,37 +393,37 @@ function picLetter(){
   for (let x = 22; x < 250; x += 22) rules += `<path d="M${x} 14V186" stroke="#C8312A" stroke-opacity=".5"/>`;
   for (let c = 0; c < 9; c++){ const x = 11 + c*22 + 11; let y = 26; while (y < 168){ const h = 8 + Math.floor(r()*9); ink += `<path d="M${x} ${y}v${h}" stroke="#1B1B1B" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>`; y += h + 5 + Math.floor(r()*6); } }
   return `<rect width="800" height="300" fill="#956239"/>${grain}
-   <g transform="translate(232 48) rotate(-7)"><rect x="6" y="7" width="260" height="200" fill="#000" opacity=".18"/><rect width="260" height="200" fill="#FDFDFB"/>${rules}${ink}</g>
-   <g transform="translate(478 34) rotate(9)"><rect x="6" y="7" width="120" height="220" fill="#000" opacity=".18"/><rect width="120" height="220" fill="#F3EEE3"/>
-    <rect x="42" y="40" width="36" height="146" fill="none" stroke="#C8312A" stroke-width="3"/>
-    <path d="M60 54v20M60 82v14M60 104v24M60 136v18" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+   <g transform="translate(205 48) rotate(-7)"><rect x="6" y="7" width="250" height="196" fill="#000" opacity=".18"/><rect width="250" height="196" fill="#FDFDFB"/>${rules}${ink}</g>
+   <g transform="translate(432 34) rotate(8)"><rect x="6" y="7" width="114" height="212" fill="#000" opacity=".18"/><rect width="114" height="212" fill="#F3EEE3"/>
+    <rect x="39" y="38" width="36" height="142" fill="none" stroke="#C8312A" stroke-width="3"/>
+    <path d="M57 52v20M57 80v14M57 102v24M57 134v18" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
     <rect x="10" y="10" width="26" height="32" fill="#2F5D4A"/><rect x="14" y="14" width="18" height="24" fill="none" stroke="#FDFDFB" stroke-width="1.5"/>
     <circle cx="36" cy="44" r="16" fill="none" stroke="#1B1B1B" stroke-opacity=".45" stroke-width="2"/></g>
-   <g fill="#D7AE52" stroke="#A9832F" stroke-width="2"><circle cx="214" cy="238" r="16"/><circle cx="244" cy="254" r="16"/><circle cx="200" cy="264" r="16"/></g>
-   <ellipse cx="660" cy="268" rx="58" ry="10" fill="#000" opacity=".18"/>
-   <ellipse cx="656" cy="222" rx="58" ry="50" fill="#B5643A"/><rect x="638" y="162" width="36" height="16" rx="6" fill="#9C5230"/>
-   <rect x="634" y="190" width="44" height="7" rx="3.5" fill="#5A2A14"/>
-   <path d="M616 210q10-26 34-32" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+   <g fill="#D7AE52" stroke="#A9832F" stroke-width="2"><circle cx="222" cy="238" r="15"/><circle cx="250" cy="254" r="15"/><circle cx="212" cy="264" r="15"/></g>
+   <ellipse cx="556" cy="268" rx="48" ry="9" fill="#000" opacity=".18"/>
+   <ellipse cx="554" cy="226" rx="48" ry="42" fill="#B5643A"/><rect x="538" y="176" width="32" height="14" rx="5" fill="#9C5230"/>
+   <rect x="534" y="200" width="40" height="6" rx="3" fill="#5A2A14"/>
+   <path d="M520 218q9-22 28-27" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>`;
 }
 
 function picAltar(){
-  let dots = ''; [110,690].forEach(x=>{ for (let i = 0; i < 5; i++) dots += `<circle cx="${x+18}" cy="${46+i*30}" r="4" fill="#E2B04A"/>`; });
+  let dots = ''; [110,654].forEach(x=>{ for (let i = 0; i < 5; i++) dots += `<circle cx="${x+18}" cy="${46+i*30}" r="4" fill="#E2B04A"/>`; });
   const candle = x => `<circle cx="${x}" cy="114" r="20" fill="#F6C453" opacity=".22"/><path d="M${x} 98q8 14 0 22q-8-8 0-22z" fill="#F6C453"/><rect x="${x-5}" y="122" width="10" height="62" fill="#C8312A"/><rect x="${x-8}" y="184" width="16" height="12" fill="#B08A45"/>`;
-  const fruit = x => `<ellipse cx="${x}" cy="194" rx="30" ry="6" fill="#E6DDCB"/><circle cx="${x-11}" cy="182" r="10" fill="#E8902C"/><circle cx="${x+11}" cy="182" r="10" fill="#E8902C"/><circle cx="${x}" cy="170" r="10" fill="#F0A040"/>`;
+  const fruit = x => `<ellipse cx="${x}" cy="194" rx="28" ry="6" fill="#E6DDCB"/><circle cx="${x-10}" cy="182" r="9.5" fill="#E8902C"/><circle cx="${x+10}" cy="182" r="9.5" fill="#E8902C"/><circle cx="${x}" cy="170" r="9.5" fill="#F0A040"/>`;
   return `<rect width="800" height="300" fill="url(#gAltar)"/>
-   <rect x="110" y="20" width="36" height="170" fill="#C8312A"/><rect x="690" y="20" width="36" height="170" fill="#C8312A"/>${dots}
-   <ellipse cx="400" cy="130" rx="190" ry="96" fill="#F3B562" opacity=".1"/>
+   <rect x="110" y="20" width="36" height="170" fill="#C8312A"/><rect x="654" y="20" width="36" height="170" fill="#C8312A"/>${dots}
+   <ellipse cx="380" cy="130" rx="190" ry="96" fill="#F3B562" opacity=".1"/>
    <rect y="244" width="800" height="56" fill="#2A140D"/>
-   <path d="M400 108c-10-14 10-22 0-38s10-26-2-42M388 112c-8-10 6-18-2-30" stroke="#fff" stroke-opacity=".32" stroke-width="3" fill="none" stroke-linecap="round"/>
-   <path d="M390 172V112M400 172V106M410 172V112" stroke="#7A3A20" stroke-width="2"/>
-   <circle cx="390" cy="112" r="2" fill="#F26B3A"/><circle cx="400" cy="106" r="2" fill="#F26B3A"/><circle cx="410" cy="112" r="2" fill="#F26B3A"/>
-   ${candle(262)}${candle(538)}${fruit(318)}${fruit(482)}
-   <path d="M362 196q38-46 76 0z" fill="#A07C43"/><rect x="356" y="192" width="88" height="6" rx="3" fill="#8A6A36"/>
-   <rect x="200" y="196" width="400" height="16" fill="#4A2B1A"/><rect x="214" y="212" width="372" height="62" fill="#3A2115"/>
-   <rect x="236" y="224" width="328" height="38" fill="none" stroke="#8A5A2C" stroke-width="2"/>
-   <rect x="214" y="274" width="14" height="26" fill="#3A2115"/><rect x="572" y="274" width="14" height="26" fill="#3A2115"/>
-   ${fig(640, 292, 176)}
-   <g transform="translate(628 154)"><circle r="6" fill="#FDFDFB"/><circle cx="7" cy="-4" r="5" fill="#FDFDFB"/><circle cx="3" cy="6" r="4" fill="#F1F1E8"/></g>`;
+   <path d="M366 108c-10-14 10-22 0-38s10-26-2-42M354 112c-8-10 6-18-2-30" stroke="#fff" stroke-opacity=".32" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M356 172V112M366 172V106M376 172V112" stroke="#7A3A20" stroke-width="2"/>
+   <circle cx="356" cy="112" r="2" fill="#F26B3A"/><circle cx="366" cy="106" r="2" fill="#F26B3A"/><circle cx="376" cy="112" r="2" fill="#F26B3A"/>
+   ${candle(236)}${candle(496)}${fruit(290)}${fruit(442)}
+   <path d="M328 196q38-46 76 0z" fill="#A07C43"/><rect x="322" y="192" width="88" height="6" rx="3" fill="#8A6A36"/>
+   <rect x="184" y="196" width="364" height="16" fill="#4A2B1A"/><rect x="198" y="212" width="336" height="62" fill="#3A2115"/>
+   <rect x="218" y="224" width="296" height="38" fill="none" stroke="#8A5A2C" stroke-width="2"/>
+   <rect x="198" y="274" width="14" height="26" fill="#3A2115"/><rect x="520" y="274" width="14" height="26" fill="#3A2115"/>
+   ${fig(554, 292, 168)}
+   <g transform="translate(562 142)"><circle r="4.8" fill="#FDFDFB"/><circle cx="5.5" cy="-3" r="4" fill="#FDFDFB"/><circle cx="2.5" cy="4.5" r="3.4" fill="#F1F1E8"/></g>`;
 }
 
 function picOpera(){
@@ -883,7 +886,7 @@ function postHeight(){ post({type:'mamajie-height', h: document.documentElement.
 if ('ResizeObserver' in window){ const ro = new ResizeObserver(postHeight); ro.observe(document.body); }
 
 document.addEventListener('keydown', e=>{
-  if (e.key === 'Escape'){ hideTip(); return; }
+  if (e.key === 'Escape'){ hideTip(); post({type:'mamajie-esc'}); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')){ e.preventDefault(); showTip(e.target); return; }
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const n = parseInt(e.key, 10); if (!n) return;
